@@ -1,0 +1,393 @@
+/* ---------- Statistiche ---------- */
+/* Palette dei grafici (validata per daltonismo, ordine fisso): chiaro e scuro scelti a parte. */
+.stats-page {
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-neutral: #b4b1ab;
+  --heat-0: var(--bg-sunken);
+  --heat-1: #b6d5f8;
+  --heat-2: #6aabf1;
+  --heat-3: #257de0;
+  --heat-4: #1757ac;
+  max-width: 1080px;
+}
+:root[data-theme='dark'] .stats-page {
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-neutral: #5d5b57;
+  --heat-0: #232327;
+  --heat-1: #0f4a96;
+  --heat-2: #1b64be;
+  --heat-3: #338ced;
+  --heat-4: #84b9f3;
+}
+.stats-filters {
+  display: flex;
+  gap: 8px;
+}
+.stats-filters .input {
+  width: auto;
+  max-width: 100%;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-4);
+}
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* riepilogo */
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 18px 20px;
+  gap: 16px;
+}
+.ov-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ov-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.ov-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.ov-sub {
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+.flame {
+  color: var(--text-3);
+}
+.flame.on {
+  color: #f47230;
+}
+@media (max-width: 700px) {
+  .overview {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ov-value {
+    font-size: 1.5rem;
+  }
+}
+
+/* riquadro grafico */
+.chart-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.chart-head h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+.chart-sub {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+.chart-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.mini-select {
+  width: auto;
+  padding: 4px 26px 4px 8px;
+  font-size: 0.82rem;
+  min-height: 0;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.chart {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+.chart .grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.chart .baseline {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.chart .axis {
+  fill: var(--text-3);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.chart .bar {
+  transition: opacity 0.12s;
+}
+.chart .bar.dim {
+  opacity: 0.45;
+}
+.chart .today-dot {
+  fill: var(--text-2);
+}
+.chart .line {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart .line-dot {
+  fill: var(--series-1);
+  stroke: var(--bg-elev);
+  stroke-width: 2;
+}
+.chart .crosshair {
+  stroke: var(--border-strong);
+  stroke-dasharray: 3 3;
+}
+.chart-tooltip {
+  position: absolute;
+  top: -6px;
+  transform: translateY(-100%);
+  width: 180px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  pointer-events: none;
+  z-index: 5;
+}
+.tt-title {
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.tt-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+}
+.tt-row strong {
+  margin-left: auto;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.tt-total {
+  color: var(--text);
+}
+
+/* calendario */
+.heatmap {
+  overflow: hidden;
+}
+.heat {
+  fill: var(--heat-0);
+}
+.heat.l1 {
+  fill: var(--heat-1);
+}
+.heat.l2 {
+  fill: var(--heat-2);
+}
+.heat.l3 {
+  fill: var(--heat-3);
+}
+.heat.l4 {
+  fill: var(--heat-4);
+}
+.heat.hovered,
+.heat.is-today {
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.heat-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+.heat-legend svg {
+  display: block;
+}
+
+/* barra segmentata */
+.segbar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.segbar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.seg {
+  min-width: 3px;
+  transition: opacity 0.12s;
+}
+.seg.dim {
+  opacity: 0.45;
+}
+.segbar-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+.segbar-legend li {
+  display: grid;
+  grid-template-columns: 14px 1fr auto 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+.segbar-legend li.active {
+  background: var(--bg-hover);
+}
+.segbar-legend strong {
+  font-variant-numeric: tabular-nums;
+}
+.segbar-legend .subtle {
+  text-align: right;
+  font-size: 0.8rem;
+}
+
+/* tabella */
+.chart-table-wrap {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.chart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.chart-table th,
+.chart-table td {
+  padding: 6px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.chart-table th:first-child,
+.chart-table td:first-child {
+  text-align: left;
+}
+.chart-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-sunken);
+  font-weight: 600;
+}
+
+/* carte difficili */
+.hard-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hard-list li + li {
+  border-top: 1px solid var(--border);
+}
+.hard-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+.hard-item:hover {
+  background: var(--bg-hover);
+}
+.hard-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.hard-title {
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hard-meta {
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+.hard-pct {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 520px) {
+  .chart-head {
+    flex-wrap: wrap;
+  }
+  .chart-card {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,50 @@
+/* Impostazioni: sincronizzazione, conflitti, backup */
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.sync-status.ok svg {
+  color: var(--success);
+}
+.sync-status.error {
+  color: var(--danger, #dc2626);
+}
+.sync-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 0 18px;
+}
+.sync-setup .field-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 550;
+  color: var(--text-2);
+  max-width: 460px;
+}
+.sync-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sync-item {
+  min-width: 0;
+  flex: 1;
+}
+.sync-item .setting-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sync-intro {
+  margin: 0 0 12px;
+}
+.sync-more {
+  margin: 4px 0 10px;
+}

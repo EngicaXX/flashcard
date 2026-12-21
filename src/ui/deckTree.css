@@ -1,0 +1,212 @@
+.deck-tree {
+  display: flex;
+  flex-direction: column;
+}
+
+.deck-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding-right: 4px;
+  border-radius: var(--radius-sm);
+  transition: background 0.12s;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  outline: none;
+}
+.deck-row:hover {
+  background: var(--bg-hover);
+}
+.deck-row.is-dragging {
+  opacity: 0.35;
+}
+.deck-row.drop-over {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.deck-tree.tree-main .deck-row {
+  min-height: 52px;
+  border-radius: var(--radius);
+  padding-right: 8px;
+}
+
+.chev {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-3);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease), background 0.12s;
+}
+.chev:hover {
+  background: var(--bg-active);
+  color: var(--text);
+}
+.chev.open {
+  transform: rotate(90deg);
+}
+.chev.invisible {
+  visibility: hidden;
+}
+
+.deck-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+  padding: 0 4px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+.deck-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.deck-tree.tree-main .deck-name {
+  font-size: 1.0625rem;
+}
+.deck-tree.tree-sidebar .deck-link.active {
+  color: var(--accent);
+}
+.deck-tree.tree-sidebar .deck-link.active .deck-name {
+  font-weight: 650;
+}
+
+.counts {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(3ch, auto));
+  gap: 10px;
+  flex-shrink: 0;
+}
+.counts.compact {
+  gap: 6px;
+  grid-template-columns: repeat(3, minmax(2ch, auto));
+}
+.counts.compact .count {
+  font-size: 0.75rem;
+}
+/* nella barra laterale si mostrano solo i numeri diversi da zero */
+.counts.compact .count.zero {
+  visibility: hidden;
+}
+.deck-tree.tree-sidebar .deck-more {
+  display: none;
+}
+.deck-tree.tree-sidebar .deck-row:hover .deck-more,
+.deck-tree.tree-sidebar .deck-more:focus-visible {
+  display: inline-flex;
+}
+.deck-tree.tree-sidebar .deck-row:hover .counts {
+  display: none;
+}
+
+.deck-more {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.deck-row:hover .deck-more,
+.deck-more:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .deck-more {
+    opacity: 1;
+  }
+}
+
+.root-drop {
+  margin-top: 8px;
+  padding: 14px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-2);
+  transition: background 0.12s, border-color 0.12s;
+}
+.root-drop.over {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.root-drop.disabled {
+  opacity: 0.4;
+}
+
+.drag-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  cursor: grabbing;
+}
+
+/* Dialog "Sposta in…" */
+.move-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  overflow: auto;
+  margin: 0 -8px;
+}
+.move-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+.move-item:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.move-item:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.move-check {
+  margin-left: auto;
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .deck-tree.tree-main .counts {
+    gap: 6px;
+    grid-template-columns: repeat(3, minmax(2ch, auto));
+  }
+  .deck-tree.tree-main .deck-row {
+    min-height: 50px;
+    padding-right: 2px;
+  }
+  .deck-tree.tree-main .deck-name {
+    font-size: 1rem;
+  }
+  .deck-tree.tree-main .deck-link {
+    gap: 8px;
+  }
+}

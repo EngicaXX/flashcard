@@ -1,0 +1,275 @@
+/* Carta come appare in studio (tutti i tipi) */
+
+.cardview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.cv-q {
+  font-size: calc(1.12rem * var(--text-scale, 1));
+}
+
+.cv-divider {
+  border: none;
+  border-top: 1px dashed var(--border-strong);
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+.cv-answer {
+  animation: cv-in 0.25s var(--ease);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+@keyframes cv-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.cv-explain {
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-sunken);
+  border-radius: var(--radius);
+  font-size: 0.95em;
+}
+
+.cv-hint {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+/* opzioni dei quiz e vero/falso */
+.cv-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.cv-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-elev);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    opacity 0.2s,
+    transform 0.1s;
+}
+.cv-option:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.cv-option:active:not(:disabled) {
+  transform: scale(0.99);
+}
+.cv-option:disabled {
+  cursor: default;
+}
+.cv-letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+  color: var(--text-2);
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.cv-option-text {
+  flex: 1;
+  min-width: 0;
+}
+.cv-option-text .rich > :first-child {
+  margin-top: 0;
+}
+.cv-option-text .rich > :last-child {
+  margin-bottom: 0;
+}
+.cv-mark {
+  flex: none;
+}
+.cv-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.cv-option.selected .cv-letter {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.cv-option.correct,
+.cv-option.missed {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+}
+.cv-option.correct .cv-letter {
+  background: var(--success);
+  color: #fff;
+}
+.cv-option.missed {
+  border-style: dashed;
+}
+.cv-option.correct .cv-mark,
+.cv-option.missed .cv-mark {
+  color: var(--success);
+}
+.cv-option.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.cv-option.wrong .cv-letter {
+  background: var(--danger);
+  color: #fff;
+}
+.cv-option.wrong .cv-mark {
+  color: var(--danger);
+}
+.cv-option.dim {
+  opacity: 0.55;
+}
+.cv-confirm {
+  align-self: flex-start;
+}
+
+.cv-tf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.cv-option.tf {
+  justify-content: center;
+  font-weight: 600;
+  padding: var(--space-3);
+}
+
+.cv-verdict {
+  margin: 0;
+  font-weight: 650;
+}
+.cv-verdict.ok {
+  color: var(--success);
+}
+.cv-verdict.ko {
+  color: var(--danger);
+}
+
+/* risposta scritta */
+.cv-typed-form {
+  display: flex;
+  gap: var(--space-2);
+}
+.cv-typed-input {
+  flex: 1;
+  min-width: 0;
+}
+.cv-typed-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+}
+.cv-typed-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cv-typed-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+.cv-typed-result.ok .cv-typed-label:first-child {
+  color: var(--success);
+}
+.cv-diff {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.cv-diff .d-wrong {
+  background: var(--danger-soft);
+  color: var(--danger);
+  text-decoration: line-through;
+  border-radius: 3px;
+}
+.cv-diff .d-missing {
+  background: color-mix(in srgb, var(--success) 18%, transparent);
+  color: var(--success);
+  border-radius: 3px;
+  font-weight: 650;
+}
+
+/* cloze */
+.rich .cloze {
+  display: inline-block;
+  min-width: 2.2em;
+  padding: 0 0.5em;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+  text-align: center;
+}
+.rich .cloze-hint {
+  font-weight: 500;
+  font-style: italic;
+}
+.rich .cloze-reveal {
+  color: var(--accent);
+  font-weight: 650;
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 0 0.2em;
+}
+
+/* note personali e fonte (solo retro) */
+.cv-personal {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--warning);
+  background: color-mix(in srgb, var(--warning) 9%, transparent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.93em;
+}
+.cv-personal-title {
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--warning);
+  margin-bottom: 2px;
+}
+.cv-source {
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+.cv-source .rich.inline,
+.cv-source .rich.inline p {
+  display: inline;
+  margin: 0;
+}

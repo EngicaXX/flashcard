@@ -7,7 +7,9 @@ Documenti del progetto:
 - `PIANO.md` — fasi di lavoro e avanzamento (scrivi "continua" a Claude Code per riprendere)
 - `DECISIONI.md` — scelte tecniche e motivazioni
 - `FORMATO_CARTE.md` — come si scrivono le carte (Markdown, LaTeX, immagini, grafici)
-- `SETUP.md` — arriverà nella fase della sincronizzazione
+- `SETUP.md` — installazione su computer e telefono, sincronizzazione (passi a mano)
+
+**App online:** <https://engicaxx.github.io/flashcard/> — pubblicata da GitHub Actions (`.github/workflows/deploy.yml`) a ogni push sul ramo `main`, solo se i test passano.
 
 ## Comandi
 

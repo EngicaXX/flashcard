@@ -105,3 +105,10 @@ Scelte tecniche prese da Claude Code dove il PRD non specificava. Ogni voce: cos
 61. **Grafici disegnati in SVG dall'app** (nessuna libreria esterna): ogni grafico ha suggerimento al passaggio/tocco e una vista «Tabella» con i numeri. Palette di colori controllata per il daltonismo, con valori propri per il tema scuro; le settimane del calendario di attività si adattano alla larghezza (sul telefono gli ultimi mesi).
 62. **Carattere a scelta** fra quattro opzioni che funzionano offline (Inter incluso nell'app, carattere di sistema, con grazie, arrotondato), salvato sul dispositivo.
 63. **Prestazioni con 50.000 carte**: le liste si costruiscono senza ricopiarle; per la coda di studio l'app conta le carte per mazzo con l'indice e, se sono gran parte della collezione, legge la tabella intera (più veloce dell'indice in IndexedDB); le note eliminate si trovano dall'indice del cestino. Un test automatico controlla i tempi di ricerca, contatori, statistiche e duplicati.
+
+## Rifinitura e rilascio (fase 8)
+
+64. **Pagine caricate su richiesta**: all'apertura si scarica solo la schermata principale (~170 KB compressi); le altre pagine e il motore di Markdown/formule arrivano quando servono. Offline non cambia nulla, perché la cache dell'app contiene già tutto.
+65. **Cache offline solo con caratteri woff2** (KaTeX include anche copie woff/ttf per browser vecchi): la cache scende da 6,1 a 5,3 MB.
+66. **Pubblicazione su GitHub Pages da un repository pubblico** (`EngicaXX/flashcard`): Pages è gratuito solo per i repository pubblici. Il codice non contiene dati né chiavi; le carte stanno nel repository privato separato. GitHub Actions esegue i test e pubblica a ogni push su `main`; l'app installata si aggiorna da sola alla riapertura (service worker con aggiornamento automatico).
+67. **Contrasto del testo**: testo secondario e contatori portati ad almeno 4,5:1 in entrambi i temi (controllo automatico su tutte le pagine).

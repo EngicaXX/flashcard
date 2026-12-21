@@ -108,8 +108,24 @@ Risultato verificabile: due browser diversi (simulano PC e telefono) modificano 
 Risultato: pagina Cerca (#/cerca) con linguaggio di ricerca, azioni in blocco, trova e sostituisci, duplicati; mazzi filtrati; Statistiche (#/statistiche); Cestino (#/cestino); scelta del carattere. Con 50.000 carte nel browser: ricerca ~0,15 s (poi ~25 ms), contatori ~30 ms, avvio dello studio ~1 s su un mazzo da 50.000 (0,1 s su un mazzo normale). 140 test.
 
 ## Fase 8 — Rifinitura e rilascio
-- [ ] Rifinitura grafica, stati vuoti, accessibilità
-- [ ] Ridurre il pacchetto JS iniziale (~390 KB gzip): caricare su richiesta KaTeX/mhchem e le pagine secondarie
-- [ ] README.md, SETUP.md, FORMATO_CARTE.md, DECISIONI.md completi
-- [ ] Pubblicazione su GitHub Pages con aggiornamenti automatici
-- [ ] Verifica di tutti i criteri di accettazione del PRD
+- [x] Rifinitura grafica, stati vuoti, accessibilità (contrasto ≥ 4,5:1 nei due temi, collezione vuota, prossimo ripasso)
+- [x] Ridurre il pacchetto JS iniziale: da ~480 KB a ~170 KB gzip (pagine e motore di resa caricati su richiesta)
+- [x] README.md, SETUP.md, FORMATO_CARTE.md, DECISIONI.md completi
+- [x] Pubblicazione su GitHub Pages con aggiornamenti automatici: <https://engicaxx.github.io/flashcard/>
+- [x] Verifica dei criteri di accettazione del PRD (sotto)
+
+Risultato: app online, installabile, offline verificato sul sito pubblicato (pagine, formule, grafici, diagrammi); import del file di esempio e studio provati sul sito pubblicato.
+
+## Criteri di accettazione
+
+| Criterio | Stato |
+|---|---|
+| Mazzo con sottomazzi; carta con grassetto, titolo, LaTeX, immagine al 50%, grafico di funzione e diagramma | ✅ verificato (fase 3) |
+| Quiz a 4 opzioni studiato sul telefono, con opzione giusta e spiegazione | ✅ verificato in vista telefono e sul sito pubblicato; da provare sul tuo telefono |
+| File .md nella cartella di import → Sincronizza su computer e telefono → carte nel mazzo giusto | ✅ import da cartella verificato; sincronizzazione verificata con test e GitHub simulato. Da provare dopo SETUP parte B |
+| Reimport del file modificato: aggiorna senza duplicati né perdita di progressi | ✅ verificato (fase 5, test) |
+| Studio offline sul telefono, progressi sul computer dopo la sincronizzazione | ✅ offline verificato sul sito; unione dei progressi verificata con i test. Da provare sui tuoi dispositivi |
+| Mazzo .apkg di AnkiDroid con immagini e tag | ✅ verificato con pacchetti di prova (schema 11 e 18); da provare con un tuo mazzo AnkiDroid |
+| Stesse carte identiche su web e telefono, tema chiaro e scuro | ✅ stesso codice e stessi caratteri inclusi; verificato nelle due viste e nei due temi |
+| Nessun servizio a pagamento | ✅ solo GitHub gratuito (Pages pubblico + repository privato dei dati) |
+| SETUP.md, FORMATO_CARTE.md, DECISIONI.md, README.md presenti e chiari | ✅ |
